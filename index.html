@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="PoC de porto industrial 3D procedural e interativo construído inteiramente com código (Three.js + TypeScript)."
+    />
+    <title>Porto Industrial 3D Procedural</title>
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body>
+    <!-- Contêiner da aplicação: a UI é montada dinamicamente por TypeScript. -->
+    <div id="app"></div>
+
+    <!-- Sobreposição de carregamento, exibida até a cena estar pronta. -->
+    <div id="loading-overlay">
+      <div class="loading-box">
+        <div class="loading-spinner"></div>
+        <div class="loading-title">PORTO 3D</div>
+        <div class="loading-sub">Construindo cenário procedural…</div>
+      </div>
+    </div>
+
+    <!-- Sobreposição de erro crítico (WebGL indisponível, falha de inicialização). -->
+    <div id="error-overlay" class="hidden">
+      <div class="error-box">
+        <h2>Falha na inicialização</h2>
+        <p id="error-message"></p>
+        <p class="error-hint">
+          Verifique se o navegador suporta WebGL 2 e se a aceleração de hardware
+          está habilitada.
+        </p>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
