@@ -42,3 +42,7 @@ blob-report/
 
 # ATENÇÃO: as screenshots oficiais usadas pelo README (public/screenshots/)
 # NÃO devem ser ignoradas.
+
+# Serviço local (start.sh / stop.sh)
+.simulator.pid
+logs/

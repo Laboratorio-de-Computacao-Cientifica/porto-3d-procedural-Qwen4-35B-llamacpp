@@ -259,6 +259,31 @@ Acesso pela rede local (quando configurado):
 npm run dev -- --host 0.0.0.0
 ```
 
+### Serviço em segundo plano (`start.sh` / `stop.sh`)
+
+Para rodar o simulador como serviço local (build de produção servido por
+`vite preview`, em segundo plano, com PID e log):
+
+```bash
+./start.sh           # compila (npm run build) e inicia em http://0.0.0.0:4173
+./stop.sh            # encerra o serviço
+```
+
+- `start.sh` grava o PID em `.simulator.pid` e o log em `logs/simulator.log`;
+  é idempotente (se já estiver rodando, apenas informa o PID/URL).
+- Variáveis opcionais: `HOST` (padrão `0.0.0.0`), `PORT` (padrão `4173`),
+  `SKIP_BUILD=1` (reutiliza `dist/` sem recompilar).
+- `stop.sh` envia SIGTERM e, se necessário, SIGKILL após ~5 s; confirma
+  pelo `/proc/<pid>/cmdline` que o PID pertence ao servidor Vite antes
+  de encerrar.
+- Logs e PID são ignorados pelo Git (`.gitignore`).
+
+```bash
+# exemplo: outra porta, sem recompilar
+PORT=8080 SKIP_BUILD=1 ./start.sh
+./stop.sh
+```
+
 ## 11. Controles
 
 | Controle | Ação |
