@@ -40,8 +40,6 @@ export class Crane {
 
   private cableMeshes: THREE.Mesh[] = [];
   private spreader = new THREE.Group();
-  private carriedContainer: THREE.Mesh | null = null;
-  private carriedMaterial: THREE.MeshStandardMaterial | null = null;
   private warningLights: THREE.Mesh[] = [];
   private wheelMeshes: THREE.Mesh[] = [];
   private lastGantryX = 0;
@@ -181,8 +179,6 @@ export class Crane {
     const boomY = layout.crane.boomY - layout.land.topY; // altura local do trolley
 
     // Lança principal: treliça horizontal do lado terra até a proa do mar.
-    const boomStart = new THREE.Vector3(0, boomY, 14); // lado terra
-    const boomEnd = new THREE.Vector3(0, boomY, -60); // sobre o mar
     const tipHeight = boomY + 9;
 
     // Cordes superior/inferior da lança (dois planos em A).
@@ -358,36 +354,6 @@ export class Crane {
     this.group.add(this.trolley);
   }
 
-  /** Contêiner suspenso pelo spreader (mesh dedicado, cor do contêiner). */
-  setCarriedContainer(type: ContainerType, color: number): void {
-    this.clearCarriedContainer();
-    const dims = containerDimensions[type];
-    // Comprimento ao longo de X, mesma orientação dos slots estáticos.
-    const geo = new THREE.BoxGeometry(dims.l, dims.h, dims.w);
-    const mat = new THREE.MeshStandardMaterial({
-      color,
-      metalness: 0.5,
-      roughness: 0.55
-    });
-    this.carriedMaterial = mat;
-    const mesh = new THREE.Mesh(geo, mat);
-    mesh.castShadow = true;
-    this.carriedContainer = mesh;
-    this.spreader.add(mesh);
-    // Topo do contêiner encosta nos twistlocks (y ≈ -0.4 no spreader).
-    mesh.position.set(0, -(dims.h / 2 + 0.5), 0);
-  }
-
-  clearCarriedContainer(): void {
-    if (this.carriedContainer) {
-      this.spreader.remove(this.carriedContainer);
-      this.carriedContainer.geometry.dispose();
-      this.carriedMaterial?.dispose();
-      this.carriedContainer = null;
-      this.carriedMaterial = null;
-    }
-  }
-
   // ---------- Casa de máquinas e detalhes (§6.1) ----------
 
   private buildMachineryHouse(): void {
@@ -510,13 +476,6 @@ export class Crane {
   getSpreaderWorld(out: THREE.Vector3): THREE.Vector3 {
     this.spreader.updateWorldMatrix(true, false);
     return out.setFromMatrixPosition(this.spreader.matrixWorld);
-  }
-
-  /** Posição mundial do contêiner içado (centro). */
-  getCarriedContainerWorld(out: THREE.Vector3): THREE.Vector3 | null {
-    if (!this.carriedContainer) return null;
-    this.carriedContainer.updateWorldMatrix(true, false);
-    return out.setFromMatrixPosition(this.carriedContainer.matrixWorld);
   }
 
   /** Mapeia um slot do navio para o espaço do guindaste (tarefa FSM). */

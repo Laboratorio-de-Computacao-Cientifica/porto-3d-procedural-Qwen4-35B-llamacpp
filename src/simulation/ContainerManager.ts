@@ -35,10 +35,6 @@ export class ContainerManager {
     private stagingLevels = 2
   ) {}
 
-  private static slotKey(loc: string, r: number, c: number, l: number): string {
-    return `${loc}:${r}:${c}:${l}`;
-  }
-
   /** Popula navio e pátio com seed determinística (§3.2). */
   populate(seed: number, targetCount: number, fillRatio = 0.72): void {
     const rng = new SeededRandom(seed ^ 0x7f4a2b);
@@ -164,6 +160,7 @@ export class ContainerManager {
         stack.push(id);
         data.location = "yard"; // staging é tratado como zona do pátio
         data.status = "stored";
+        this.movedCount++;
         return { col: c, level: stack.length - 1 };
       }
     }
@@ -192,6 +189,36 @@ export class ContainerManager {
         if (stack.length > 0) {
           return { id: stack[stack.length - 1], row: r, col: c, level: stack.length - 1 };
         }
+      }
+    }
+    return null;
+  }
+
+  /**
+   * Slot vazio no navio para depósito (coluna com menor pilha que ainda
+   * tenha espaço). Usado no ciclo de embarque (staging → navio).
+   */
+  findShipDropSlot(): { row: number; col: number; level: number } | null {
+    let best: { row: number; col: number; level: number } | null = null;
+    for (let r = 0; r < this.shipRows; r++) {
+      for (let c = 0; c < this.shipCols; c++) {
+        const stack = this.shipStacks[r][c];
+        if (stack.length < this.shipLevels) {
+          if (!best || stack.length < best.level) {
+            best = { row: r, col: c, level: stack.length };
+          }
+        }
+      }
+    }
+    return best;
+  }
+
+  /** Slot vazio no staging para depósito (guindaste → staging). */
+  findStagingDrop(): { col: number; level: number } | null {
+    for (let c = 0; c < this.stagingCols; c++) {
+      const stack = this.stagingStacks[c];
+      if (stack.length < this.stagingLevels) {
+        return { col: c, level: stack.length };
       }
     }
     return null;

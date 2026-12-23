@@ -97,7 +97,6 @@ export class Water {
   private geometry: THREE.PlaneGeometry;
   private time = 0;
   private baseAmplitude = 1;
-  private windFactor = 0;
 
   constructor(profile: QualityProfile) {
     const segments = qualityPresets[profile].waterSegments;
@@ -148,7 +147,6 @@ export class Water {
     }
   ): void {
     if (opts.animate) {
-      this.windFactor = opts.windSpeed;
       this.time += dt * (0.8 + opts.windSpeed * 1.4);
     }
     const u = this.material.uniforms;

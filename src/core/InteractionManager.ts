@@ -14,6 +14,8 @@ export interface SelectableInfo {
   followable?: boolean;
   /** "box" (padrão): destaque com BoxHelper. "none": sem caixa (ex.: tint). */
   highlight?: "box" | "none";
+  /** Ponto de foco mundial (para instâncias, onde não há Object3D próprio). */
+  getFocus?: () => { position: THREE.Vector3; size: number } | null;
 }
 
 export interface SelectionResult {

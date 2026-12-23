@@ -92,15 +92,28 @@ export class Lighting {
     this.sun.position.set(dir[0] * 400, Math.max(dir[1], 0.02) * 400, dir[2] * 400);
     this.sunTarget.position.set(0, 0, 40);
     this.sun.color.setRGB(...state.sunColor);
-    this.sun.intensity = state.sunIntensity;
+    // Fator de ganho: compensa o tone mapping ACES (que escurece médios)
+    // e combina com o environment map (IBL) já presente na cena.
+    this.sun.intensity = state.sunIntensity * 1.35;
     this.sun.visible = state.sunHeight > -0.04;
 
-    this.hemi.intensity = state.ambientIntensity;
+    // Hemisférica um pouco reduzida: o IBL já provê luz ambiente.
     this.hemi.color.setRGB(...state.skyTop).lerp(new THREE.Color(1, 1, 1), 0.35);
     this.hemi.groundColor.setRGB(0.24, 0.26, 0.22).lerp(fogColor, 0.3);
-    this.ambient.intensity = 0.08 + (1 - Math.max(0, state.sunHeight)) * 0.1;
 
-    this.onExposureChange?.(state.exposure);
+    // "Sky glow" noturno: à noite o terminal fica iluminado pelas próprias
+    // luminárias, então mantemos um piso de ambiente frio (azulado) para a
+    // cena não virar um bloco preto. De dia esse piso é desprezível.
+    const nightGlow = state.lightsOn ? 1 - Math.min(1, Math.max(0, (state.sunHeight + 0.2) / 0.25)) : 0;
+    this.hemi.intensity = state.ambientIntensity * 0.75 + nightGlow * 0.22;
+    if (nightGlow > 0.3) {
+      // Tinta fria (lua/céu urbano) predominante à noite.
+      this.hemi.color.lerp(new THREE.Color(0x3a4a6a), nightGlow * 0.6);
+    }
+    this.ambient.intensity =
+      0.08 + (1 - Math.max(0, state.sunHeight)) * 0.1 + nightGlow * 0.14;
+
+    this.onExposureChange?.(state.exposure + nightGlow * 0.15);
 
     if (state.lightsOn !== this.lightsOn) {
       this.lightsOn = state.lightsOn;
@@ -114,10 +127,17 @@ export class Lighting {
       entry.material.emissiveIntensity = on ? entry.nightIntensity : 0;
     }
     // Limita spotlights ativas ao orçamento do perfil (§21.1).
+    // Override manual por torre tem precedência (userData.override).
     const budget = qualityPresets[this.profile].maxDynamicLights;
     this.registry.towerSpots.forEach((spot, i) => {
-      spot.visible = on && i < budget;
+      const override = spot.userData.override as boolean | undefined;
+      spot.visible = on && (override ?? true) && i < budget;
     });
+  }
+
+  /** Reaplica o estado noturno (usado após overrides manuais). */
+  refreshNightLights(): void {
+    this.applyNightState();
   }
 
   /** Liga/desliga manualmente as luminárias (override do ciclo). */

@@ -235,6 +235,16 @@ export class CameraManager {
     return this.followTarget;
   }
 
+  /** Posiciona a câmera imediatamente (sem transição) — usado em capturas. */
+  setViewImmediate(pos: THREE.Vector3, target: THREE.Vector3): void {
+    if (this.mode === "isometric") this.setMode("orbital");
+    if (this.mode === "cinematic" || this.mode === "follow") this.setMode("orbital");
+    this.transitioning = false;
+    this.perspective.position.copy(pos);
+    this.controls.target.copy(target);
+    this.controls.update();
+  }
+
   /** Restaura a vista inicial (§22 tecla R). */
   resetView(): void {
     this.setFollowTarget(null);

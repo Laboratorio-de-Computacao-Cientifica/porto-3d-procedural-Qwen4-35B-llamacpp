@@ -64,9 +64,13 @@ export class RenderManager {
     });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.0;
+    this.renderer.toneMappingExposure = 1.15;
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    // PCFSoftShadowMap foi removido nas versões recentes do three.js.
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    // Reset manual do info: com o EffectComposer cada pass reiniciaria a
+    // contagem; assim medimos o total de draw calls do frame (cena + pós).
+    this.renderer.info.autoReset = false;
 
     this.renderer.domElement.addEventListener("webglcontextlost", (e) => {
       e.preventDefault();
@@ -124,10 +128,10 @@ export class RenderManager {
     return this.profile;
   }
 
+  /** Toggle explícito do usuário tem precedência sobre o preset. */
   setBloom(enabled: boolean): void {
-    this.bloomEnabled = enabled && qualityPresets[this.profile].bloomEnabled;
+    this.bloomEnabled = enabled;
     if (this.bloomPass) this.bloomPass.enabled = this.bloomEnabled;
-    return;
   }
 
   setShadows(enabled: boolean): void {
@@ -171,7 +175,13 @@ export class RenderManager {
     this.frameTimes.push(frameMs);
     if (this.frameTimes.length > 30) this.frameTimes.shift();
 
-    if (this.bloomEnabled && this.composer) {
+    // Sempre passa pelo composer (RenderPass → bloom opcional → OutputPass).
+    // Isso garante tone mapping e color space consistentes para todos os
+    // materiais, incluindo os ShaderMaterial customizados (céu/água/fumaça),
+    // que não aplicam essas conversões sozinhos. O fallback direto só existe
+    // por segurança de tipos (composer é construído no construtor).
+    this.renderer.info.reset();
+    if (this.composer) {
       this.composer.render();
     } else {
       this.renderer.render(this.scene, this.camera);

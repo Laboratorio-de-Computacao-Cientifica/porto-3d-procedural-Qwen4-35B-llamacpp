@@ -94,14 +94,14 @@ export const layout = {
     gateHouse: { x: 10, z: 176, w: 6, d: 5, h: 3.4 }
   },
 
-  /** Torres de iluminação (bases no piso do terminal). */
+  /** Torres de iluminação (bases no piso do terminal, fora das vias). */
   lightTowers: [
-    { x: -108, z: 50 },
-    { x: 108, z: 50 },
-    { x: -108, z: 132 },
-    { x: 108, z: 132 },
-    { x: -60, z: 40 },
-    { x: 60, z: 40 }
+    { x: -122, z: 48 },
+    { x: 122, z: 48 },
+    { x: -122, z: 134 },
+    { x: 122, z: 134 },
+    { x: -60, z: 36 },
+    { x: 60, z: 36 }
   ],
 
   /** Boias de sinalização (mar). */

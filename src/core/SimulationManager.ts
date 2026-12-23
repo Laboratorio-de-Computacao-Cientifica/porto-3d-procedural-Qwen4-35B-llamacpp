@@ -1,4 +1,5 @@
-import type { SimulationState, SimulationSpeed } from "../types";
+import type { SimulationState } from "../types";
+import type { SimulationSpeed } from "../config/sceneConfig";
 import { EventBus } from "./EventBus";
 
 /**

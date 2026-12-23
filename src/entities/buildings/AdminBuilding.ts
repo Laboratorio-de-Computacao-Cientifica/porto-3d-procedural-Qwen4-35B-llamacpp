@@ -106,7 +106,7 @@ export class AdminBuilding {
 
   setNightLights(on: boolean): void {
     this.windowMat.emissive.setHex(on ? 0xffe9b8 : 0x000000);
-    this.windowMat.emissiveIntensity = on ? 0.5 : 0;
+    this.windowMat.emissiveIntensity = on ? 0.95 : 0;
   }
 
   private buildSelectable(): SelectableInfo {

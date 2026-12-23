@@ -53,10 +53,10 @@ export class Sky {
           vec3 col = mix(uHorizon, uTop, pow(clamp(h, 0.0, 1.0), 0.55));
           // Abaixo do horizonte escurece (encontro com o mar).
           col = mix(col, uHorizon * 0.35, clamp(-h * 3.0, 0.0, 1.0));
-          // Brilho around do sol.
+          // Brilho ao redor do sol (halo compacto + glow suave).
           float sunDot = max(dot(normalize(vDir), normalize(uSunDir)), 0.0);
-          col += uSunColor * pow(sunDot, 24.0) * 0.55 * uSunGlow;
-          col += uSunColor * pow(sunDot, 4.0) * 0.12 * uSunGlow;
+          col += uSunColor * pow(sunDot, 40.0) * 0.5 * uSunGlow;
+          col += uSunColor * pow(sunDot, 6.0) * 0.07 * uSunGlow;
           gl_FragColor = vec4(col, 1.0);
         }
       `,
@@ -106,7 +106,7 @@ export class Sky {
       fog: false
     });
     this.sunSprite = new THREE.Sprite(this.sunMat);
-    this.sunSprite.scale.setScalar(160);
+    this.sunSprite.scale.setScalar(85);
     this.group.add(this.sunSprite);
 
     // --- Nuvens billboards ---

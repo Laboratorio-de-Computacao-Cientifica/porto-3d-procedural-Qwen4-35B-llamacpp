@@ -65,6 +65,9 @@ export class VehicleController {
   onArrive: ((label: string) => void) | null = null;
   onDepart: ((label: string) => void) | null = null;
 
+  /** Pausa individual do equipamento (ações do inspector). */
+  enabled = true;
+
   constructor(opts: VehicleControllerOptions) {
     this.route = opts.route;
     this.routes = opts.routes;
@@ -95,7 +98,7 @@ export class VehicleController {
 
   /** Avança com delta já escalado pela velocidade da simulação (§17.2). */
   update(dt: number): void {
-    if (dt <= 0) return;
+    if (dt <= 0 || !this.enabled) return;
 
     // --- Estado parado em ponto de espera ---
     if (this.state === "stopped" || this.state === "loading") {
@@ -227,8 +230,6 @@ export class VehicleController {
  */
 export class VehicleFleet {
   readonly controllers: VehicleController[] = [];
-
-  constructor(private routes: RouteManager) {}
 
   add(opts: VehicleControllerOptions): VehicleController {
     const vc = new VehicleController(opts);

@@ -75,6 +75,9 @@ export class ContainerField {
   private baseColors = new Map<string, THREE.Color>();
   private selectedId: string | null = null;
 
+  /** Callback de foco no contêiner (conectado pela Application). */
+  onFocusRequest: ((id: string) => void) | null = null;
+
   // Overrides dinâmicos (guindaste/caminhão): id → transform do mundo.
   private dynamic = new Map<string, { pos: THREE.Vector3; quat: THREE.Quaternion }>();
 
@@ -260,6 +263,7 @@ export class ContainerField {
             : data.location === "yard" ? "Pátio/Staging"
               : data.location === "crane" ? "Guindaste (içado)"
                 : "Caminhão";
+        const field = this;
         return {
           name: `CONTÊINER ${data.id}`,
           kind: `Marítimo ${data.type} · ${locLabel}`,
@@ -271,7 +275,19 @@ export class ContainerField {
             ["Localização", locLabel],
             ["Status", data.status],
             ["Dimensões", `${dims.l.toFixed(2)} × ${dims.w.toFixed(2)} × ${dims.h.toFixed(2)} m`]
-          ]
+          ],
+          getActions: () => [
+            {
+              label: "Centralizar câmera",
+              onClick: () => field.onFocusRequest?.(data.id)
+            }
+          ],
+          getFocus: () => {
+            const p = new THREE.Vector3();
+            if (!field.getContainerWorld(data.id, p)) return null;
+            const d = containerDimensions[data.type];
+            return { position: p, size: Math.max(d.l, d.h) };
+          }
         };
       }
     }

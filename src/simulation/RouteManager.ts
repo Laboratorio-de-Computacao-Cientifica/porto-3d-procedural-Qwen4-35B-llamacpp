@@ -17,7 +17,7 @@ export interface RouteStop {
 
 export interface RouteDef {
   name: string;
-  points: Array<[number, number, number]>;
+  points: THREE.Vector3[];
   loop: boolean;
   stops?: RouteStop[];
   /** Velocidade base sugerida (m/s). */
@@ -38,7 +38,7 @@ export class RouteManager {
 
   addRoute(def: RouteDef): Route {
     const curve = new THREE.CatmullRomCurve3(
-      def.points.map((p) => new THREE.Vector3(...p)),
+      def.points.map((p) => p.clone()),
       def.loop,
       "centripetal",
       0.5
@@ -64,6 +64,11 @@ export class RouteManager {
 
   has(name: string): boolean {
     return this.routes.has(name);
+  }
+
+  /** Todas as rotas cadastradas (para depuração didática). */
+  all(): Route[] {
+    return [...this.routes.values()];
   }
 
   /** Punto sobre a rota por parâmetro de arco (uniforme em distância). */

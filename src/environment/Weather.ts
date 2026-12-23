@@ -25,11 +25,9 @@ export class Weather {
   private fogDensity = 0.0016;
 
   private scene: THREE.Scene;
-  private profile: QualityProfile;
 
   constructor(scene: THREE.Scene, profile: QualityProfile, seed: number) {
     this.scene = scene;
-    this.profile = profile;
     this.group.userData.noPick = true;
 
     const preset = qualityPresets[profile];

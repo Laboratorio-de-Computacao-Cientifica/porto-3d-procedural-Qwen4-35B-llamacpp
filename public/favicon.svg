@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Favicon: guindaste portuário estilizado -->
+  <rect width="64" height="64" rx="10" fill="#0d141e"/>
+  <g stroke="#35c4e8" stroke-width="3" fill="none" stroke-linecap="round">
+    <!-- pernas -->
+    <path d="M20 52 V22 M34 52 V22"/>
+    <!-- lança -->
+    <path d="M12 22 H56"/>
+    <!-- tirante -->
+    <path d="M27 10 L52 22 M27 10 L16 22"/>
+    <path d="M27 10 V22"/>
+  </g>
+  <!-- contêiner suspenso -->
+  <rect x="40" y="30" width="12" height="8" rx="1" fill="#e8b535"/>
+  <path d="M46 22 V30" stroke="#35c4e8" stroke-width="2"/>
+  <!-- água -->
+  <path d="M6 56 q6 -3 12 0 t12 0 t12 0 t12 0" stroke="#2f7fb8" stroke-width="3" fill="none"/>
+</svg>

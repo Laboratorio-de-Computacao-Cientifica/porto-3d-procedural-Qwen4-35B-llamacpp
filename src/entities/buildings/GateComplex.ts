@@ -25,7 +25,7 @@ export class GateComplex {
   constructor(geometries: GeometryFactory, materials: MaterialFactory) {
     const g = geometries;
     const m = materials;
-    const { x, z } = layout.buildings;
+    const bld = layout.buildings;
     const gx = layout.roads.gateX;
     const gz = layout.roads.gateZ;
     this.group.name = "gateComplex";
@@ -33,11 +33,11 @@ export class GateComplex {
 
     // --- Guarita ---
     const house = new THREE.Mesh(g.box(5, 3.2, 4), m.facade(2, 1, "#8a9299"));
-    house.position.set(x.gateHouse.x - gx, 1.6, x.gateHouse.z - gz);
+    house.position.set(bld.gateHouse.x - gx, 1.6, bld.gateHouse.z - gz);
     house.castShadow = true;
     this.group.add(house);
     const houseRoof = new THREE.Mesh(g.box(5.6, 0.3, 4.6), m.paintedSteel(0x30343a, 0.5, 0.5));
-    houseRoof.position.set(x.gateHouse.x - gx, 3.35, x.gateHouse.z - gz);
+    houseRoof.position.set(bld.gateHouse.x - gx, 3.35, bld.gateHouse.z - gz);
     this.group.add(houseRoof);
     this.guardWindowMat = new THREE.MeshStandardMaterial({
       color: 0x2a4356,
@@ -49,7 +49,7 @@ export class GateComplex {
       emissiveIntensity: 0
     });
     const guardGlass = new THREE.Mesh(g.box(5.1, 1.1, 4.1), this.guardWindowMat);
-    guardGlass.position.set(x.gateHouse.x - gx, 2.0, x.gateHouse.z - gz);
+    guardGlass.position.set(bld.gateHouse.x - gx, 2.0, bld.gateHouse.z - gz);
     this.group.add(guardGlass);
 
     // --- Cancela animada (lado de entrada) ---
@@ -141,7 +141,7 @@ export class GateComplex {
     });
     this.guardWindowMat.userData.lampMat = lampMat;
     const lamp = new THREE.Mesh(g.box(0.7, 0.35, 0.35), lampMat);
-    lamp.position.set(x.gateHouse.x - gx, 3.1, x.gateHouse.z - gz + 2.2);
+    lamp.position.set(bld.gateHouse.x - gx, 3.1, bld.gateHouse.z - gz + 2.2);
     this.group.add(lamp);
 
     this.group.updateWorldMatrix(true, false);

@@ -3,7 +3,6 @@ import { layout } from "../../config/layout";
 import { sceneConfig } from "../../config/sceneConfig";
 import { MaterialFactory } from "../../procedural/MaterialFactory";
 import { GeometryFactory } from "../../procedural/GeometryFactory";
-import { SeededRandom } from "../../procedural/SeededRandom";
 import type { SelectableInfo } from "../../core/InteractionManager";
 
 /**
@@ -184,7 +183,6 @@ export class Ship {
 
   private materials: MaterialFactory;
   private geometries: GeometryFactory;
-  private rng: SeededRandom;
 
   private motionTime = 0;
   motion: ShipMotion = { heave: 0, roll: 0, pitch: 0 };
@@ -199,10 +197,9 @@ export class Ship {
   /** Posições dos bits de amarra no convés (coordenadas locais do navio). */
   private deckBollards: THREE.Vector3[] = [];
 
-  constructor(materials: MaterialFactory, geometries: GeometryFactory, seed: number) {
+  constructor(materials: MaterialFactory, geometries: GeometryFactory, _seed: number) {
     this.materials = materials;
     this.geometries = geometries;
-    this.rng = new SeededRandom(seed ^ 0x5b0c3);
 
     this.group.name = "ship";
     this.group.position.set(layout.ship.centerX, 0, layout.ship.centerZ);
@@ -669,7 +666,7 @@ export class Ship {
     // Janelas iluminadas à noite (§5.2) — material próprio do navio.
     for (const wm of this.windowMats) {
       wm.emissive.setHex(lightsOn ? 0xffe9b8 : 0x000000);
-      wm.emissiveIntensity = lightsOn ? 0.6 : 0;
+      wm.emissiveIntensity = lightsOn ? 1.1 : 0;
     }
 
     // Espuma pulsante.
