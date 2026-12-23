@@ -63,19 +63,25 @@ linguagem.
 
 ## Sumário técnico
 
-1. [Descrição](#1-descrição) · 2. [Objetivos](#2-objetivos) ·
-3. [Demonstração visual](#3-demonstração-visual) ·
-4. [Funcionalidades](#4-funcionalidades) · 5. [Tecnologias](#5-tecnologias-utilizadas) ·
-6. [Arquitetura](#6-arquitetura) · 7. [Estrutura de diretórios](#7-estrutura-de-diretórios) ·
-8. [Pré-requisitos](#8-pré-requisitos) · 9. [Instalação](#9-instalação) ·
-10. [Execução](#10-execução) · 11. [Controles](#11-controles) ·
-12. [Modelagem procedural](#12-modelagem-procedural) · 13. [Animação](#13-sistema-de-animação) ·
-14. [Iluminação](#14-sistema-de-iluminação) · 15. [Interação](#15-interações) ·
-16. [Câmeras](#16-modos-de-câmera) · 17. [Galeria](#17-galeria-de-screenshots) ·
-18. [Diagramas](#18-diagramas) · 19. [Testes](#19-testes) ·
-20. [Desempenho](#20-desempenho) · 21. [Configuração](#21-configuração) ·
-22. [Limitações](#22-limitações) · 23. [Evoluções futuras](#23-próximas-evoluções) ·
-24. [Licença](#24-licença) · 25. [Créditos](#25-créditos-e-referências-técnicas)
+**Contexto do experimento:** [Caracterização do experimento](#caracterização-do-experimento) · [Agradecimentos especiais](#agradecimentos-especiais)
+
+| # | Seção | # | Seção |
+|---:|---|---:|---|
+| 1 | [Descrição](#1-descrição) | 14 | [Sistema de iluminação](#14-sistema-de-iluminação) |
+| 2 | [Objetivos](#2-objetivos) | 15 | [Interações](#15-interações) |
+| 3 | [Demonstração visual](#3-demonstração-visual) | 16 | [Modos de câmera](#16-modos-de-câmera) |
+| 4 | [Funcionalidades](#4-funcionalidades) | 17 | [Galeria de screenshots](#17-galeria-de-screenshots) |
+| 5 | [Tecnologias utilizadas](#5-tecnologias-utilizadas) | 18 | [Diagramas](#18-diagramas) |
+| 6 | [Arquitetura](#6-arquitetura) | 19 | [Testes](#19-testes) |
+| 7 | [Estrutura de diretórios](#7-estrutura-de-diretórios) | 20 | [Desempenho](#20-desempenho) |
+| 8 | [Pré-requisitos](#8-pré-requisitos) | 21 | [Configuração](#21-configuração) |
+| 9 | [Instalação](#9-instalação) | 22 | [Limitações](#22-limitações) |
+| 10 | [Execução](#10-execução) | 23 | [Próximas evoluções](#23-próximas-evoluções) |
+| 11 | [Controles](#11-controles) | 24 | [Licença](#24-licença) |
+| 12 | [Modelagem procedural](#12-modelagem-procedural) | 25 | [Créditos e referências técnicas](#25-créditos-e-referências-técnicas) |
+| 13 | [Sistema de animação](#13-sistema-de-animação) | | |
+
+**Documentação técnica complementar:** [Arquitetura](docs/architecture.md) · [Modelagem procedural](docs/procedural-modeling.md) · [Simulação](docs/simulation.md) · [Desempenho](docs/performance.md) · [Handoff](docs/handoff.md)
 
 ---
 
@@ -111,9 +117,18 @@ primitivas, curvas paramétricas e texturas geradas em `Canvas` — e
 
 O guindaste STS executa um ciclo completo de movimentação: posiciona o
 trolley sobre o contêiner, desce o spreader, acopla, eleva, transporta,
-deposita e recolhe — com cabos conectados e interpolação suave. Uma
-animação WebM da operação está em
-[`public/screenshots/guindaste-ciclo.webm`](public/screenshots/guindaste-ciclo.webm).
+deposita e recolhe — com cabos conectados e interpolação suave.
+
+### Animação — ciclo do guindaste (WebM)
+
+<video controls muted loop playsinline width="100%" poster="public/screenshots/03-guindaste.png">
+  <source src="public/screenshots/guindaste-ciclo.webm" type="video/webm" />
+</video>
+
+> Vídeo gravado pela própria aplicação (`npm run screenshots`). Caso o
+> player não seja exibido no seu visualizador, abra
+> [`public/screenshots/guindaste-ciclo.webm`](public/screenshots/guindaste-ciclo.webm)
+> diretamente (ou baixe o arquivo).
 
 ## 4. Funcionalidades
 
@@ -340,6 +355,9 @@ seed 2026, perfil alto):
 | ![Veículos](public/screenshots/05-veiculos.png) <br>**05 · Veículos** | ![Noturno](public/screenshots/06-modo-noturno.png) <br>**06 · Modo noturno** |
 | ![Interação](public/screenshots/07-interacao.png) <br>**07 · Interação** | ![Áerea](public/screenshots/08-vista-aerea.png) <br>**08 · Vista aérea** |
 | ![Pôr do sol](public/screenshots/09-por-do-sol.png) <br>**09 · Pôr do sol** | ![Didático](public/screenshots/10-modo-didatico.png) <br>**10 · Modo didático** |
+
+**Animação (WebM):** [`guindaste-ciclo.webm`](public/screenshots/guindaste-ciclo.webm)
+— ciclo do guindaste em vídeo (ver também a [Demonstração visual](#3-demonstração-visual)).
 
 ## 18. Diagramas
 
